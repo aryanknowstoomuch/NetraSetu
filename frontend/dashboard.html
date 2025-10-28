@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetraSetu - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div>
+                    <h1>NetraSetu</h1>
+                    <p class="tagline">Bridging Communication for All</p>
+                </div>
+                <div class="user-section">
+                    <span id="welcomeUser" class="welcome-text"></span>
+                    <button id="logoutBtn" class="btn-logout">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <!-- Text-to-Voice Section -->
+            <section class="card" id="text-to-voice-section">
+                <h2>Text-to-Voice</h2>
+                <p class="section-description">Type your text and hear it aloud</p>
+                <div class="input-group">
+                    <textarea id="textInput" placeholder="Enter text here..." rows="6"></textarea>
+                </div>
+                <div class="button-group">
+                    <button id="speakBtn" class="btn btn-primary">Speak</button>
+                    <button id="stopBtn" class="btn btn-secondary">Stop</button>
+                </div>
+                <div id="textVoiceStatus" class="status-message"></div>
+            </section>
+
+            <!-- Voice-to-Text Section -->
+            <section class="card" id="voice-to-text-section">
+                <h2>Voice-to-Text</h2>
+                <p class="section-description">Record your voice and see it as text</p>
+                <div class="input-group">
+                    <div id="recordingStatus" class="recording-indicator"></div>
+                    <textarea id="textOutput" placeholder="Recognized text will appear here..." rows="6" readonly></textarea>
+                </div>
+                <div class="button-group">
+                    <button id="recordBtn" class="btn btn-primary">Record</button>
+                    <button id="stopRecordBtn" class="btn btn-secondary" disabled>Stop Recording</button>
+                </div>
+                <div id="voiceTextStatus" class="status-message"></div>
+            </section>
+
+            <!-- History Section -->
+            <section class="card" id="history-section">
+                <h2>Interaction History</h2>
+                <button id="refreshHistoryBtn" class="btn btn-secondary">Refresh</button>
+                <div id="historyContent" class="history-list">
+                    <p>No interactions yet</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 NetraSetu. Making communication accessible for everyone.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Check if user is logged in
+        if (!sessionStorage.getItem('isLoggedIn')) {
+            window.location.href = 'index.html';
+        }
+        
+        // Display welcome message
+        const username = sessionStorage.getItem('username') || 'User';
+        document.getElementById('welcomeUser').textContent = `Welcome, ${username}!`;
+        
+        // Handle logout
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            sessionStorage.clear();
+            window.location.href = 'index.html';
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

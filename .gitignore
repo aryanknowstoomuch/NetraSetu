@@ -1,0 +1,38 @@
+# Compiled class files
+*.class
+
+# Log files
+*.log
+
+# Package Files
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# Backend target directory
+backend/target/
+
+# Node modules
+node_modules/
+
+# IDE specific files
+.idea/
+.vscode/
+*.iml
+*.iws
+.DS_Store
+
+# Maven wrapper
+!backend/.mvn/wrapper/maven-wrapper.jar
+!backend/.mvn/wrapper/maven-wrapper.properties
+
+# Compiled JavaScript (keep it for deployment)
+# frontend/script.js
+
+# OS specific
+Thumbs.db
+
