@@ -73,7 +73,30 @@ if (recognition) {
 
     recognition.onerror = (event: any) => {
         console.error('Speech recognition error:', event.error);
-        voiceTextStatus.textContent = 'Error: ' + event.error;
+        let errorMessage = 'Error: ' + event.error;
+        
+        // Provide more helpful error messages
+        switch (event.error) {
+            case 'no-speech':
+                errorMessage = 'No speech detected. Please speak louder or check your microphone.';
+                break;
+            case 'audio-capture':
+                errorMessage = 'No microphone found. Please check your microphone connection.';
+                break;
+            case 'not-allowed':
+                errorMessage = 'Microphone permission denied. Please allow microphone access in your browser settings.';
+                break;
+            case 'aborted':
+                errorMessage = 'Recording was aborted.';
+                break;
+            case 'network':
+                errorMessage = 'Network error. Please check your internet connection.';
+                break;
+            default:
+                errorMessage = 'Recording error: ' + event.error;
+        }
+        
+        voiceTextStatus.textContent = errorMessage;
         voiceTextStatus.classList.add('error');
         stopRecording();
     };
@@ -141,20 +164,49 @@ function handleStop() {
     stopBtn.disabled = false;
 }
 
-function handleRecord() {
+async function handleRecord() {
     if (!recognition) {
         voiceTextStatus.textContent = 'Speech recognition not supported in this browser';
         voiceTextStatus.classList.add('error');
         return;
     }
 
+    // Request microphone permission explicitly
+    try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        // Stop the stream immediately as SpeechRecognition will handle it
+        stream.getTracks().forEach(track => track.stop());
+    } catch (error: any) {
+        console.error('Microphone access denied:', error);
+        voiceTextStatus.textContent = 'Microphone access denied. Please allow microphone access and try again.';
+        voiceTextStatus.classList.add('error');
+        return;
+    }
+
+    // Check if already recording
+    if (isRecording) {
+        voiceTextStatus.textContent = 'Recording is already in progress';
+        return;
+    }
+
     try {
         textOutput.value = '';
+        voiceTextStatus.textContent = 'Starting recording...';
+        voiceTextStatus.classList.remove('error');
         recognition.start();
-    } catch (error) {
+    } catch (error: any) {
         console.error('Error starting recognition:', error);
-        voiceTextStatus.textContent = 'Error starting recording';
+        let errorMessage = 'Error starting recording';
+        
+        if (error.name === 'InvalidStateError') {
+            errorMessage = 'Recognition is already running. Please stop it first.';
+        } else if (error.message) {
+            errorMessage = 'Error: ' + error.message;
+        }
+        
+        voiceTextStatus.textContent = errorMessage;
         voiceTextStatus.classList.add('error');
+        stopRecording();
     }
 }
 
